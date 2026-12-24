@@ -483,3 +483,25 @@ class _Discovery:
 def create_discovery(sources, timeout=5.0, cache=None, clock=None):
     """A coalesced, generation-guarded catalog refresher over sources."""
     return _Discovery(sources, timeout=timeout, cache=cache, clock=clock)
+
+
+def catalog_rows(rows):
+    """Rows in llm_wiring's catalog shape.
+
+    The core's canonical rows carry the capability flags (tools, vision,
+    reasoning) as top-level booleans; the wiring's catalog contract
+    reserves the top-level `reasoning`/`thinking` fields for effort/mode
+    lists, so the flags move under `capabilities` at this boundary.
+    """
+    out = []
+    for row in rows:
+        row = dict(row)
+        caps = dict(row.get("capabilities") or {})
+        for key in ("tools", "vision", "reasoning"):
+            value = row.pop(key, None)
+            if value is not None:
+                caps.setdefault(key, value)
+        if caps:
+            row["capabilities"] = caps
+        out.append(row)
+    return out
