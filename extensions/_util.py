@@ -1,4 +1,4 @@
-"""Shared micro-helpers for llm_wiring internals (no A0Lite host imports)."""
+"""Shared micro-helpers for a0_llm_wiring internals (no A0Lite host imports)."""
 from __future__ import annotations
 
 import asyncio

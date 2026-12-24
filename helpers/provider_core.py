@@ -730,7 +730,7 @@ def create_discovery(sources, timeout=5.0, cache=None, clock=None):
 
 
 def catalog_rows(rows):
-    """Rows in llm_wiring's catalog shape.
+    """Rows in a0_llm_wiring's catalog shape.
 
     The core's canonical rows carry the capability flags (tools, vision,
     reasoning) as top-level booleans; the wiring's catalog contract

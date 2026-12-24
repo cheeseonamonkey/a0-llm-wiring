@@ -4,11 +4,11 @@ Public dependency surface for provider plugins. Extend these named targets with
 A0Lite decorators; do not import this module from provider plugins.
 
 Hook targets (stable):
-  plugins.cheeseonamonkey.llm_wiring.extensions.providers.presets
-  plugins.cheeseonamonkey.llm_wiring.extensions.providers.catalog
-  plugins.cheeseonamonkey.llm_wiring.extensions.providers.validate_selection
-  plugins.cheeseonamonkey.llm_wiring.extensions.providers.preflight
-  plugins.cheeseonamonkey.llm_wiring.extensions.providers.context_window
+  plugins.cheeseonamonkey.a0_llm_wiring.extensions.providers.presets
+  plugins.cheeseonamonkey.a0_llm_wiring.extensions.providers.catalog
+  plugins.cheeseonamonkey.a0_llm_wiring.extensions.providers.validate_selection
+  plugins.cheeseonamonkey.a0_llm_wiring.extensions.providers.preflight
+  plugins.cheeseonamonkey.a0_llm_wiring.extensions.providers.context_window
 
 Design:
 - one-file provider plugins
@@ -30,7 +30,7 @@ from core import config
 from core.extensions import after, before, extensible
 from extensions import llm
 
-_STATE_KEY = "_a0lite_llm_wiring_provider_state"
+_STATE_KEY = "_a0lite_a0_llm_wiring_provider_state"
 
 
 def _state() -> dict[str, Any]:

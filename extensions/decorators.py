@@ -1,4 +1,4 @@
-"""Class-first provider authoring for llm_wiring.
+"""Class-first provider authoring for a0_llm_wiring.
 
 A provider is ONE Python file with ONE class: the provider's values as
 plain class attributes and its behaviours as methods labelled with the
@@ -7,7 +7,7 @@ everything with the wiring at import time -- provider-name filtering,
 hook ordering, result plumbing and the fail-closed lifecycle semantics
 are handled here, once, for every surface.
 
-    # from plugins.cheeseonamonkey.llm_wiring.extensions.decorators import (
+    # from plugins.cheeseonamonkey.a0_llm_wiring.extensions.decorators import (
     #     Provider, catalog, preflight)
 
     class Example(Provider):
@@ -64,8 +64,8 @@ __all__ = [
     "messages_input", "messages_payload", "messages_sanitize",
 ]
 
-_PROVIDERS = "plugins.cheeseonamonkey.llm_wiring.extensions.providers"
-_WIRING = "plugins.cheeseonamonkey.llm_wiring.extensions.wiring"
+_PROVIDERS = "plugins.cheeseonamonkey.a0_llm_wiring.extensions.providers"
+_WIRING = "plugins.cheeseonamonkey.a0_llm_wiring.extensions.wiring"
 
 #: Every labelled mapping point, role -> underlying hook target string.
 #: The string targets are the stable contract; these names are the
@@ -101,7 +101,7 @@ BUILTIN_APIS = ("chat", "openai-responses", "openai-chat", "anthropic-messages")
 
 def _tag(role: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
     def decorate(fn: Callable[..., Any]) -> Callable[..., Any]:
-        fn.__llm_wiring_role__ = role  # type: ignore[attr-defined]
+        fn.__a0_llm_wiring_role__ = role  # type: ignore[attr-defined]
         return fn
     return decorate
 
@@ -356,7 +356,7 @@ def _register_provider(cls: type) -> None:
 
     methods: dict[str, Callable[..., Any]] = {}
     for attr_name, member in vars(cls).items():
-        role = getattr(member, "__llm_wiring_role__", None)
+        role = getattr(member, "__a0_llm_wiring_role__", None)
         if role:
             methods[role] = getattr(instance, attr_name)
 

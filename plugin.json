@@ -1,5 +1,5 @@
 {
-  "name": "cheeseonamonkey/llm_wiring",
+  "name": "cheeseonamonkey/a0_llm_wiring",
   "title": "LLM Wiring",
   "description": "Extensible OpenAI Responses, OpenAI Chat Completions and Anthropic Messages transports for A0Lite",
   "version": "0.1.0",

@@ -2,7 +2,7 @@
 
 This is the family's compatibility surface. Chat Completions is the older
 OpenAI API, but it is the one most OpenAI-compatible providers actually
-speak, so llm_wiring carries it natively next to the newer Responses API:
+speak, so a0_llm_wiring carries it natively next to the newer Responses API:
 same provider lifecycle, same stage-hook shape, no translation layer in
 between.
 
